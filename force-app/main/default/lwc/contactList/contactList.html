@@ -1,0 +1,79 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 10-06-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <lightning-card>
+        <div class="slds-p-horizontal_medium slds-p-vertical_medium">
+
+            <!-- Encabezado con ícono e imagen -->
+            <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-8">
+                    <img src={iconUrl} alt="Ícono de contactos" class="contact-icon" />
+                </div>
+                <div class="slds-col slds-size_7-of-8">
+                    <h2 class="slds-text-heading_medium slds-truncate">{cardTitle}</h2>
+                </div>
+            </div>
+
+            <!-- Campo de búsqueda -->
+            <lightning-input
+                type="search"
+                label="Buscar por nombre"
+                value={searchKey}
+                onchange={handleSearchInput}
+                class="slds-m-bottom_small">
+            </lightning-input>
+
+            <!-- Botón de actualización -->
+            <div class="slds-m-bottom_medium slds-align_absolute-center">
+                <lightning-button 
+                    label="Actualizar"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <!-- Tabla -->
+            <template if:true={contacts.length}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={contacts}
+                    columns={columns}
+                    sorted-by={sortBy}
+                    sorted-direction={sortDirection}
+                    onsort={handleSort}
+                    hide-checkbox-column="true"
+                    class="slds-m-top_medium">
+                </lightning-datatable>
+            </template>
+
+            <!-- Estado vacío -->
+            <template if:false={contacts.length}>
+                <p class="slds-text-color_weak slds-m-top_medium">No hay contactos relacionados.</p>
+            </template>
+
+            <!-- Controles de paginación -->
+            <div class="slds-align_absolute-center slds-m-top_medium">
+                <lightning-button 
+                    label="Anterior"
+                    onclick={handlePrevious}
+                    disabled={isFirstPage}
+                    class="slds-m-right_small">
+                </lightning-button>
+
+                <span>Página {pageNumber} de {totalPages}</span>
+
+                <lightning-button 
+                    label="Siguiente"
+                    onclick={handleNext}
+                    disabled={isLastPage}
+                    class="slds-m-left_small">
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>
